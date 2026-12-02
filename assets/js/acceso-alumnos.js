@@ -1,7 +1,7 @@
 /* acceso-alumnos.js v3.5 — login por correo (código de 6 dígitos) o con Google vía Apps Script; contraseña común como respaldo.
    El Apps Script entrega la llave de contenido y un token de sesión firmado (30 días); con ese token se guardan puntajes y se lee «My progress».
    Base v1: acceso con contraseña para alumnos de Edison Spanish (lecturas, gramática, vocabulario, juegos).
-   Mismo archivo en todos los sitios; el build sustituye {"v": 3, "salt": "Sui9BdWdCovUhC7y/GwSyg==", "iter": 310000, "token": {"acceso_cifrado": 1, "alg": "AES-256-GCM", "kdf": "PBKDF2-SHA256+HKDF-SHA256", "s": "9b5H/sGICHdNk83VWrZ5pw==", "iv": "7XsTlmOdqCWNvZYX", "ct": "JnXWGvE3l+HMGKjbyla5A+Ee70EypPbEZxrFQ4MXL9vgVeWlnpjcHg=="}, "tokenTexto": "edisonspanish:alumnos:ok", "sitio": "medical", "api": "https://script.google.com/macros/s/AKfycbwrhSQuu150FJHnFFG0E-3r8_qLhxOxPXsTzhJ-5judVxl_DnC5jYkxcK38iy7WYKvOGg/exec", "miProgreso": "/mi-progreso/", "google": "1063328099193-0oblkhd73uko57copifh3p6p9iagu47u.apps.googleusercontent.com", "googleMock": false, "compartida": false} (sal global, iteraciones y token de verificación).
+   Mismo archivo en todos los sitios; el build sustituye {"v": 3, "salt": "Sui9BdWdCovUhC7y/GwSyg==", "iter": 310000, "token": {"acceso_cifrado": 1, "alg": "AES-256-GCM", "kdf": "PBKDF2-SHA256+HKDF-SHA256", "s": "zpXc69iIViCuLyh3FF/X5Q==", "iv": "MBKh83JxIglLbkKd", "ct": "kNdZ6v/d1EOlzIUYcGIlY/DdqNBHV9Mb74DQUP+S/JNncmQjdZ10ig=="}, "tokenTexto": "edisonspanish:alumnos:ok", "sitio": "medical", "api": "https://script.google.com/macros/s/AKfycbwrhSQuu150FJHnFFG0E-3r8_qLhxOxPXsTzhJ-5judVxl_DnC5jYkxcK38iy7WYKvOGg/exec", "miProgreso": "/mi-progreso/", "google": "1063328099193-0oblkhd73uko57copifh3p6p9iagu47u.apps.googleusercontent.com", "googleMock": false, "compartida": false} (sal global, iteraciones y token de verificación).
    - La contraseña nunca está en este archivo: se comprueba descifrando un token conocido (PBKDF2-SHA256 → HKDF → AES-256-GCM).
    - Si es correcta se guarda la LLAVE derivada (no la contraseña) en una cookie común a *.edisonspanish.com (30 días);
      en localhost / 127.0.0.1 (pruebas) y en otros dominios, en localStorage.
@@ -11,7 +11,7 @@
    API: window.EdisonAcceso = { pendiente(), desbloqueado(), probar(pw), descifrarJSON(o), descifrarTexto(o), abrir(), salir(), listo } */
 (function () {
   'use strict';
-  var CFG = {"v": 3, "salt": "Sui9BdWdCovUhC7y/GwSyg==", "iter": 310000, "token": {"acceso_cifrado": 1, "alg": "AES-256-GCM", "kdf": "PBKDF2-SHA256+HKDF-SHA256", "s": "9b5H/sGICHdNk83VWrZ5pw==", "iv": "7XsTlmOdqCWNvZYX", "ct": "JnXWGvE3l+HMGKjbyla5A+Ee70EypPbEZxrFQ4MXL9vgVeWlnpjcHg=="}, "tokenTexto": "edisonspanish:alumnos:ok", "sitio": "medical", "api": "https://script.google.com/macros/s/AKfycbwrhSQuu150FJHnFFG0E-3r8_qLhxOxPXsTzhJ-5judVxl_DnC5jYkxcK38iy7WYKvOGg/exec", "miProgreso": "/mi-progreso/", "google": "1063328099193-0oblkhd73uko57copifh3p6p9iagu47u.apps.googleusercontent.com", "googleMock": false, "compartida": false};
+  var CFG = {"v": 3, "salt": "Sui9BdWdCovUhC7y/GwSyg==", "iter": 310000, "token": {"acceso_cifrado": 1, "alg": "AES-256-GCM", "kdf": "PBKDF2-SHA256+HKDF-SHA256", "s": "zpXc69iIViCuLyh3FF/X5Q==", "iv": "MBKh83JxIglLbkKd", "ct": "kNdZ6v/d1EOlzIUYcGIlY/DdqNBHV9Mb74DQUP+S/JNncmQjdZ10ig=="}, "tokenTexto": "edisonspanish:alumnos:ok", "sitio": "medical", "api": "https://script.google.com/macros/s/AKfycbwrhSQuu150FJHnFFG0E-3r8_qLhxOxPXsTzhJ-5judVxl_DnC5jYkxcK38iy7WYKvOGg/exec", "miProgreso": "/mi-progreso/", "google": "1063328099193-0oblkhd73uko57copifh3p6p9iagu47u.apps.googleusercontent.com", "googleMock": false, "compartida": false};
   var NOMBRE = 'es_alumnos';
   var DOMINIO = 'edisonspanish.com';
   var INFO = 'edisonspanish-alumnos-v1';
@@ -375,9 +375,13 @@
         var e = t.ej[f.ejercicio] || (t.ej[f.ejercicio] = { mejor: 0 });
         e.mejor = Math.max(e.mejor, +f.porcentaje || 0);
       });
-      var prom = Math.round(filas.reduce(function (s, f) { return s + (+f.porcentaje || 0); }, 0) / filas.length);
+      var nEj = 0, sumaMejor = 0;
+      orden.forEach(function (k) {
+        Object.keys(temas[k].ej).forEach(function (i) { nEj++; sumaMejor += temas[k].ej[i].mejor; });
+      });
+      var prom = nEj ? Math.round(sumaMejor / nEj) : 0;
       var h = '<p class="progreso-hola">Hi <b>' + esc(sesion.n) + '</b>! Here is everything you have practised.</p>' +
-        '<ul class="progreso-cifras"><li><b>' + orden.length + '</b> topics</li><li><b>' + filas.length + '</b> exercises done</li><li><b>' + prom + ' %</b> average (first try)</li></ul>' +
+        '<ul class="progreso-cifras"><li><b>' + orden.length + '</b> topics</li><li><b>' + nEj + '</b> exercises done</li><li><b>' + prom + ' %</b> average (first try)</li></ul>' +
         '<h2>Topics</h2><ul class="progreso-temas">';
       orden.slice().reverse().forEach(function (k) {
         var t = temas[k], ids = Object.keys(t.ej), mejor = Math.round(ids.reduce(function (s, i) { return s + t.ej[i].mejor; }, 0) / ids.length);
