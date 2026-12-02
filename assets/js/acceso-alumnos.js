@@ -20,7 +20,7 @@
   var subtle = window.crypto && window.crypto.subtle;
   var llave = null;               // Uint8Array(32) = llave de contenido cuando el alumno está dentro
   var sesion = null;              // {t: token firmado, e: correo, n: nombre, exp} con login por correo/Google; null con la contraseña común
-  var URLS = { lecturas: 'https://lecturas.edisonspanish.com/', gramatica: 'https://gramatica.edisonspanish.com/', vocabulario: 'https://vocabulario.edisonspanish.com/' };
+  var URLS = { lecturas: 'https://lecturas.edisonspanish.com/', gramatica: 'https://gramatica.edisonspanish.com/', vocabulario: 'https://vocabulario.edisonspanish.com/', verbos: 'https://verbos.edisonspanish.com/' };
   var hkdfBase = null;            // CryptoKey HKDF importada de la llave
 
   /* ---------- base64 ---------- */
