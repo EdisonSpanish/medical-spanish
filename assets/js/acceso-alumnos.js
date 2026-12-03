@@ -20,7 +20,7 @@
   var subtle = window.crypto && window.crypto.subtle;
   var llave = null;               // Uint8Array(32) = llave de contenido cuando el alumno está dentro
   var sesion = null;              // {t: token firmado, e: correo, n: nombre, exp} con login por correo/Google; null con la contraseña común
-  var URLS = { lecturas: 'https://lecturas.edisonspanish.com/', gramatica: 'https://gramatica.edisonspanish.com/', vocabulario: 'https://vocabulario.edisonspanish.com/', verbos: 'https://verbos.edisonspanish.com/' };
+  var URLS = { lecturas: 'https://lecturas.edisonspanish.com/', gramatica: 'https://gramatica.edisonspanish.com/', vocabulario: 'https://vocabulario.edisonspanish.com/', verbos: 'https://verbos.edisonspanish.com/', medical: 'https://medical.edisonspanish.com/' };
   var hkdfBase = null;            // CryptoKey HKDF importada de la llave
 
   /* ---------- base64 ---------- */
@@ -350,7 +350,7 @@
     var d = ev.detail || {};
     if (!alumno()) { if (!llave) aviso('🔑 <a href="#acceso" data-acceso-abrir>Log in</a> to save your score in My progress.'); return; }
     var h1 = document.querySelector('main h1'), seg = location.pathname.split('/').filter(Boolean);
-    guardarResultado({ tema: seg[seg.length - 1] || 'inicio', tema_titulo: h1 ? h1.textContent.trim() : document.title,
+    guardarResultado({ tema: d.tema || seg[seg.length - 1] || 'inicio', tema_titulo: d.tema_titulo || (h1 ? h1.textContent.trim() : document.title),
       ejercicio: d.ejercicio || '', ejercicio_titulo: d.titulo || '', numero: d.numero || 0, aciertos: d.aciertos, total: d.total,
       porcentaje: d.total ? Math.round(100 * d.aciertos / d.total) : 0, total_ejercicios: document.querySelectorAll('article.ejercicio').length,
       detalles: d.detalles || '' }).then(function (ok) { aviso(ok ? '✓ Saved to <a href="' + CFG.miProgreso + '">My progress</a>' : 'Your score could not be saved right now.'); });
@@ -385,7 +385,7 @@
         '<h2>Topics</h2><ul class="progreso-temas">';
       orden.slice().reverse().forEach(function (k) {
         var t = temas[k], ids = Object.keys(t.ej), mejor = Math.round(ids.reduce(function (s, i) { return s + t.ej[i].mejor; }, 0) / ids.length);
-        h += '<li><a href="' + esc((URLS[t.sitio] || '/') + t.tema + '/') + '"><strong lang="es">' + esc(t.titulo) + '</strong></a>' +
+        h += '<li><a href="' + esc((URLS[t.sitio] || '/') + t.tema + (t.sitio === 'medical' ? '.html' : '/')) + '"><strong lang="es">' + esc(t.titulo) + '</strong></a>' +
           '<span class="progreso-meta">' + esc(t.sitio) + ' · ' + ids.length + (t.total_ej ? ' / ' + t.total_ej : '') + ' exercises · last ' + fechaCorta(t.ultima) + '</span>' +
           '<span class="progreso-barra" role="img" aria-label="Best score ' + mejor + ' %"><i style="width:' + mejor + '%"></i></span><b class="progreso-pct">' + mejor + ' %</b></li>';
       });
