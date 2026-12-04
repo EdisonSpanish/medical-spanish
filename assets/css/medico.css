@@ -336,3 +336,22 @@ textarea.campo{resize:vertical}
 .ficha-p{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:.35rem .8rem;min-height:40px;background:var(--laguna);color:#fff}
 .ficha-p.banco{background:var(--papel-claro);color:var(--pizarra);box-shadow:inset 0 0 0 2px rgba(36,90,104,.4)}
 .modelo{flex:1 1 100%;margin:.2rem 0 0;background:#fff;border-left:5px solid var(--ok);border-radius:8px;padding:.5rem .8rem;font-family:var(--titulo)}
+
+
+/* Portada pública (visitantes). Al entrar un alumno con acceso medical, el módulo
+   quita [data-acceso-gate] y deja el índice completo, igual que ahora. */
+.portada-publica{display:block}
+.portada-publica .acciones{display:flex;flex-wrap:wrap;gap:.65rem;margin:1.15rem 0 0}
+.portada-publica .acciones .btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:#fff}
+.portada-publica .acciones .btn.sec{color:var(--laguna-osc)}
+.portada-publica .intro{text-align:left;max-width:var(--ancho)}
+.portada-publica .intro p{font-size:1.05rem}
+.lista-unidades-pub{list-style:none;padding:0;margin:0;display:grid;gap:.45rem;max-width:36rem}
+.lista-unidades-pub li{background:var(--caja,#FBF5EA);border-radius:12px;padding:.7rem 1rem;box-shadow:0 2px 10px rgba(47,66,84,.08);display:flex;flex-wrap:wrap;gap:.15rem .6rem;align-items:baseline}
+.lista-unidades-pub li b{font-family:var(--titulo);color:var(--laguna,#245A68);min-width:1.6rem}
+.lista-unidades-pub li i{font-style:italic;color:var(--suave);font-size:.95rem}
+.muestra-pregunta{max-width:var(--ancho);margin:1.6rem auto 0;padding:0 1.1rem 2rem}
+.muestra-pregunta blockquote{margin:.4rem 0 .3rem;font-family:var(--titulo);font-size:clamp(1.5rem,3vw,2rem);color:var(--laguna-osc,#1A4550);line-height:1.25}
+.muestra-pregunta .en{margin:0;color:var(--suave);font-style:italic}
+.portada-publica .nota-alumnos{margin:1rem 0 0;color:var(--suave);font-size:.98rem}
+.portada-publica [data-acceso-hueco]{max-width:32rem;margin:1.2rem auto 2rem;padding:0 1.1rem}
