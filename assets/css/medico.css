@@ -248,6 +248,7 @@ h3{font-size:1.15rem;margin:0 0 .5rem}
 .ejercicio .instr{margin:.2rem 0 .8rem;color:var(--suave);font-style:italic}
 .item{background:var(--papel-claro);border-radius:10px;padding:.55rem .8rem;margin:.5rem 0;display:flex;flex-wrap:wrap;gap:.4rem .8rem;align-items:center}
 .item .t{flex:1 1 14rem;font-size:1.05rem}
+.item>.opciones,.item>.cat-botones{flex:1 1 100%}/* opciones siempre debajo del enunciado (todas las preguntas de elegir) */
 .opciones{display:flex;flex-wrap:wrap;gap:.35rem}
 .op{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:.35rem .9rem;min-height:40px;background:#fff;color:var(--pizarra);box-shadow:inset 0 0 0 2px rgba(47,66,84,.25);transition:background .12s}
 .op:hover{background:var(--laguna-lavado)}
@@ -372,3 +373,8 @@ textarea.campo{resize:vertical}
 .frases.inv .intento{display:block}
 .intento-txt{width:100%;box-sizing:border-box;font:inherit;font-size:.95rem;padding:.45rem .7rem;border:2px solid var(--laguna-lavado);border-radius:999px;background:var(--papel-claro);color:var(--pizarra)}
 .intento-txt:focus{outline:3px solid var(--pizarra);outline-offset:1px;border-color:var(--laguna)}
+/* cierre con una sola caja: ancho completo; grupos de «Cultura y trampas del idioma» */
+.cols-2>.caja:only-child{grid-column:1/-1}
+.tarjeta-cultura .grupo-trampas{margin:.9rem 0 .1rem}
+.tarjeta-cultura .grupo-trampas+ul{margin-top:.15rem}
+.fb .forma{font-weight:400;font-size:.92rem;color:var(--suave)}
