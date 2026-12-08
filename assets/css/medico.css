@@ -355,3 +355,20 @@ textarea.campo{resize:vertical}
 .muestra-pregunta .en{margin:0;color:var(--suave);font-style:italic}
 .portada-publica .nota-alumnos{margin:1rem 0 0;color:var(--suave);font-size:.98rem}
 .portada-publica [data-acceso-hueco]{max-width:32rem;margin:1.2rem auto 2rem;padding:0 1.1rem}
+
+/* frases-dir v1: interruptor ES→EN / EN→ES en «Frases clave» */
+.frases-dir{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:0 0 .9rem}
+.frases-dir .dir-btn{min-height:40px;padding:.3rem 1rem;font-size:.95rem}
+.frases-dir .dir-btn.activo{background:var(--laguna);color:#fff;box-shadow:0 3px 8px rgba(26,69,80,.3)}
+.frases-dir .dir-nota{font-size:.85rem;color:var(--suave);font-style:italic;flex:1 1 14rem}
+.frases .flip-cel{display:flex;flex-direction:column;gap:.45rem}
+.frases .flip-cel .flip{min-height:9.6rem}
+.f-en-frente,.f-es-dorso,.pista-inv,.intento{display:none}
+.frases.inv .f-en-frente{display:block;font-family:var(--titulo);font-size:1.1rem;color:var(--pizarra);margin:0;padding-right:1rem}
+.frases.inv .f-es-dorso{display:block;font-family:var(--titulo);font-size:1.1rem;margin:0;padding-right:1rem}
+.frases.inv .frente .f-es,.frases.inv .frente .pista:not(.pista-inv),.frases.inv .dorso .f-en{display:none}
+.frases.inv .pista-inv{display:block}
+.frases.inv .flip:not(.vuelta) .son-f{visibility:hidden}
+.frases.inv .intento{display:block}
+.intento-txt{width:100%;box-sizing:border-box;font:inherit;font-size:.95rem;padding:.45rem .7rem;border:2px solid var(--laguna-lavado);border-radius:999px;background:var(--papel-claro);color:var(--pizarra)}
+.intento-txt:focus{outline:3px solid var(--pizarra);outline-offset:1px;border-color:var(--laguna)}
