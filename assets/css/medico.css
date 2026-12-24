@@ -378,3 +378,11 @@ textarea.campo{resize:vertical}
 .tarjeta-cultura .grupo-trampas{margin:.9rem 0 .1rem}
 .tarjeta-cultura .grupo-trampas+ul{margin-top:.15rem}
 .fb .forma{font-weight:400;font-size:.92rem;color:var(--suave)}
+
+/* Mini role-play: botón 🎤 Hablar y estado grabando */
+.rp-controles .mic-rp{white-space:nowrap}
+.mic-rp.grabando,.mic-rp.grabando:hover{background:var(--terracota);color:#fff;box-shadow:0 0 0 4px rgba(212,163,74,.35);animation:mic-pulso 1.2s ease-in-out infinite}
+@keyframes mic-pulso{0%,100%{box-shadow:0 0 0 3px rgba(212,163,74,.35)}50%{box-shadow:0 0 0 7px rgba(212,163,74,.15)}}
+@media (prefers-reduced-motion:reduce){.mic-rp.grabando{animation:none}}
+.estado-mic{font-size:.92rem;color:var(--suave)}
+.estado-mic:empty{display:none}
