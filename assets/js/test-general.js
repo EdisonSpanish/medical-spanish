@@ -130,7 +130,7 @@
   var S = null; /* estado */
 
   function nuevoEstado() {
-    return { i: 0, items: D.items.map(function () { return { intentos: 0, primero: null, despues: false, pistas: 0, resuelto: false, revelado: false, marca: null, elegidas: [] }; }), terminado: false };
+    return { i: 0, items: D.items.map(function () { return { intentos: 0, primero: null, despues: false, pistas: 0, resuelto: false, revelado: false, marca: null, elegidas: [] }; }), terminado: false, progresoEnviado: false };
   }
   function guardar() {
     if (!D.config || D.config.resultados_guardado_local === false) return;
@@ -184,7 +184,7 @@
     var acciones = h('div', { class: 'tg-acciones' });
     var pie = h('div', { class: 'tg-pie' });
     var sig = h('button', { class: 'btn tg-siguiente', type: 'button', text: n === D.items.length - 1 ? 'Ver mi resultado' : 'Siguiente →', hidden: true });
-    sig.addEventListener('click', function () { if (S.i < D.items.length - 1) S.i++; else S.terminado = true; guardar(); pintar(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    sig.addEventListener('click', function () { if (S.i < D.items.length - 1) S.i++; else { S.terminado = true; recienTerminado = true; } guardar(); pintar(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
     pie.appendChild(sig);
 
     var ctx = { it: it, st: st, card: card, fb: fb, acciones: acciones, sig: sig, n: n };
@@ -456,6 +456,34 @@
   }
 
   /* ---------- resultados ---------- */
+  var recienTerminado = false; /* true solo cuando el intento se termina en esta carga de página (no al recargar un resultado guardado) */
+  function avisarProgreso(pts, total, niv) {
+    if (!recienTerminado || S.progresoEnviado) return;
+    recienTerminado = false;
+    S.progresoEnviado = true;
+    guardar();
+    var partes = [];
+    if (niv && niv.titulo) partes.push('Nivel: ' + niv.titulo);
+    (D.areas || []).forEach(function (a) {
+      var t = 0, ok = 0;
+      D.items.forEach(function (it, n) { if (it.area_id === a.area_id) { t++; if (S.items[n].primero) ok++; } });
+      partes.push((a.area_titulo || a.area_id) + ' ' + ok + '/' + t);
+    });
+    try {
+      document.dispatchEvent(new CustomEvent('ejercicio:terminado', {
+        detail: {
+          tema: 'test-general',
+          tema_titulo: 'Test general',
+          ejercicio: 'test-general',
+          titulo: 'Test general',
+          numero: 1,
+          aciertos: pts,
+          total: total,
+          detalles: partes.join(' · ')
+        }
+      }));
+    } catch (e) {}
+  }
   function nivelDe(pct) {
     var ns = (D.medidor_avance && D.medidor_avance.niveles) || [];
     for (var i = 0; i < ns.length; i++) if (pct >= ns[i].min_porcentaje && pct <= ns[i].max_porcentaje + 1e-9) return ns[i];
@@ -541,6 +569,7 @@
     otra.addEventListener('click', function () { borrar(); S = nuevoEstado(); guardar(); pintar(); window.scrollTo({ top: 0 }); });
     res.appendChild(h('div', { class: 'tg-pie' }, [otra, h('a', { class: 'btn sec', href: 'index.html', text: 'Volver al inicio' })]));
     app.appendChild(res);
+    avisarProgreso(pts, total, niv);
   }
 
   /* ---------- arranque ---------- */
@@ -553,7 +582,8 @@
     try { D = JSON.parse(datos.textContent); } catch (e) { app.textContent = 'No se pudo cargar el test.'; return; }
     iniciado = true;
     S = cargar() || nuevoEstado();
-    if (S.items.every(function (x) { return x.resuelto; })) S.terminado = true;
+    if (S.terminado && S.progresoEnviado === undefined) S.progresoEnviado = true; /* resultado de antes de conectar «My progress» */
+    if (S.items.every(function (x) { return x.resuelto; })) { if (!S.terminado) recienTerminado = true; S.terminado = true; }
     pintar();
     window.TG = { datos: function () { return D; }, estado: function () { return S; }, reiniciar: function () { borrar(); S = nuevoEstado(); pintar(); } };
   }
