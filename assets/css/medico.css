@@ -426,3 +426,36 @@ textarea.campo{resize:vertical}
 .tarjeta-curiosidad .curiosidad-en p{margin:.45rem 0;color:var(--musgo);font-style:italic;line-height:1.55}
 .tarjeta-curiosidad .curiosidad-en .curiosidad-expresion-en{color:var(--musgo)}
 @media(max-width:43.99rem){.tarjeta-curiosidad .curiosidad-es p{font-size:1rem}.tarjeta-curiosidad .curiosidad-controles .btn{width:100%}}
+
+/* guía de uso y glosario global (2026-12-28) */
+.guia-uso .guia-pasos{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));margin:0;padding:0;list-style:none;counter-reset:guia}
+.guia-uso .guia-pasos li{background:var(--papel-claro);border-radius:var(--radio);padding:1rem 1rem 1rem 1.1rem;box-shadow:0 3px 12px rgba(47,66,84,.08);border-left:5px solid var(--laguna);counter-increment:guia;min-width:0;overflow-wrap:anywhere}
+.guia-uso .guia-pasos li::before{content:counter(guia);display:inline-grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--laguna);color:var(--papel-claro);font-family:var(--titulo);font-weight:700;font-size:.9rem;margin-right:.45rem;vertical-align:.1em}
+.guia-uso .guia-pasos b{font-family:var(--titulo);color:var(--laguna-osc)}
+.guia-glosario{margin:1rem 0 0}
+.guia-glosario .btn{display:inline-flex;align-items:center;text-decoration:none;max-width:100%;white-space:normal;text-align:left}
+.glosario-controles{display:grid;gap:.8rem;margin:0 0 1rem}
+.glosario-controles label{font-family:var(--titulo);font-weight:700;color:var(--laguna-osc)}
+.glosario-controles input[type=search]{width:100%;font:inherit;font-size:1.05rem;padding:.65rem .9rem;border-radius:12px;border:2px solid var(--laguna);background:var(--papel-claro);color:var(--tinta);min-height:48px}
+.glosario-niveles{display:flex;flex-wrap:wrap;gap:.45rem}
+.glosario-niveles button{font:inherit;font-family:var(--titulo);font-weight:700;border:0;cursor:pointer;background:var(--papel-claro);color:var(--laguna-osc);border-radius:999px;padding:.4rem .9rem;min-height:44px;box-shadow:inset 0 0 0 2px var(--laguna)}
+.glosario-niveles button[aria-pressed=true]{background:var(--laguna);color:#fff;box-shadow:none}
+.glosario-cuenta{margin:.2rem 0 .8rem;color:var(--suave)}
+.glosario-lista{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}
+.glosario-item{background:var(--papel-claro);border-radius:var(--radio);padding:.8rem .95rem;box-shadow:0 3px 12px rgba(47,66,84,.08);border-left:5px solid var(--ocre);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.35rem .8rem;align-items:start}
+.glosario-item .g-es{font-family:var(--titulo);font-weight:700;color:var(--pizarra);font-size:1.08rem;overflow-wrap:anywhere;margin:0}
+.glosario-item .g-en{margin:.15rem 0 0;overflow-wrap:anywhere}
+.glosario-item .g-nota{margin:.25rem 0 0;color:var(--suave);font-size:.95rem;overflow-wrap:anywhere}
+.glosario-meta{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.45rem}
+.glosario-meta .badge{display:inline-flex;align-items:center;border-radius:999px;padding:.1rem .55rem;font-size:.82rem;font-family:var(--titulo);font-weight:700;background:var(--laguna-lavado);color:var(--laguna-osc)}
+.glosario-meta .badge.cat-falso{background:rgba(196,90,56,.16);color:var(--terracota-osc)}
+.glosario-meta .badge.cat-frase{background:rgba(212,163,74,.28);color:#6a4e12}
+.glosario-acciones{display:flex;flex-direction:column;gap:.4rem;align-items:stretch}
+.glosario-acciones .btn{min-height:44px;padding:.4rem .8rem}
+.glosario-acciones a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.glosario-vacio{background:var(--caja);border-radius:var(--radio);padding:1rem}
+@media(max-width:40rem){
+  .glosario-item{grid-template-columns:minmax(0,1fr)}
+  .glosario-acciones{flex-direction:row;flex-wrap:wrap}
+  .guia-glosario .btn{width:100%;justify-content:center}
+}
