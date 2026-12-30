@@ -266,6 +266,7 @@
         cerrar(ctx);
       } else {
         if (st.primero == null) st.primero = false;
+        if (st.primerFallo == null) st.primerFallo = it.opciones[sel];
         b.classList.remove('elegida'); b.classList.add('mal'); b.disabled = true;
         if (st.intentos === 1 && (!D.config || D.config.segundo_intento !== false)) {
           ctx.fb.className = 'tg-fb casi'; ctx.fb.textContent = segundoTexto();
@@ -324,6 +325,7 @@
         cerrar(ctx); pinta();
       } else {
         if (st.primero == null) st.primero = false;
+        if (st.primerFallo == null) st.primerFallo = frase();
         zona.classList.add('mal');
         if (st.intentos === 1 && (!D.config || D.config.segundo_intento !== false)) {
           ctx.fb.className = 'tg-fb casi'; ctx.fb.textContent = segundoTexto() + ' Toca una palabra de tu frase para quitarla.';
@@ -397,6 +399,7 @@
       if (esEscrita(it, v)) { correcto(); }
       else {
         if (st.primero == null) st.primero = false;
+        if (st.primerFallo == null) st.primerFallo = v.trim();
         inp.classList.add('mal');
         if (st.intentos === 1 && (!D.config || D.config.segundo_intento !== false)) {
           ctx.fb.className = 'tg-fb casi'; ctx.fb.textContent = segundoTexto();
@@ -431,6 +434,7 @@
       b.addEventListener('click', function () {
         if (st.resuelto) return;
         st.marca = m; st.primero = k === 0; st.intentos = 1; st.resuelto = true;
+        if (k !== 0 && st.primerFallo == null) st.primerFallo = (ta.value.trim() ? ta.value.trim() + ' [' + m + ']' : m);
         ctx.fb.className = 'tg-fb ' + (k === 0 ? 'ok' : 'mal');
         ctx.fb.textContent = k === 0 ? '✔ Marcado: ' + m : 'Marcado: ' + m + '. Repasa el modelo y la unidad.';
         $$('.tg-marca', marcas).forEach(function (x) { x.disabled = true; });
@@ -457,6 +461,53 @@
 
   /* ---------- resultados ---------- */
   var recienTerminado = false; /* true solo cuando el intento se termina en esta carga de página (no al recargar un resultado guardado) */
+  /* ---------- registro de errores para «Progreso web» (máx. 500 chars, JSON válido) ---------- */
+  function limpiarTxtErr(s, max) {
+    var t = String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
+    return max && t.length > max ? t.slice(0, Math.max(1, max - 1)) + '…' : t;
+  }
+  function formatearErrores(lista, prefijo) {
+    try {
+      var MAX = 500;
+      var pre = prefijo ? limpiarTxtErr(prefijo) : '';
+      var arr = Array.isArray(lista) ? lista.filter(Boolean) : [];
+      function obj(it, lim) {
+        return {
+          n: typeof it.n === 'number' ? it.n : (+it.n || 0),
+          pregunta: limpiarTxtErr(it.pregunta, lim[0]) || '(sin enunciado)',
+          respuesta: limpiarTxtErr(it.respuesta, lim[1]) || '(sin respuesta)',
+          correcta: limpiarTxtErr(it.correcta, lim[2]) || '(sin dato)'
+        };
+      }
+      if (!arr.length) {
+        var sin = pre ? (pre + ' | sin errores') : 'sin errores';
+        return sin.length <= MAX ? sin : limpiarTxtErr(pre, MAX - 14) + ' | sin errores';
+      }
+      var sep = pre ? ' | errores: ' : 'errores: ';
+      var reserva = 150;
+      if (pre && pre.length + sep.length + reserva > MAX) pre = limpiarTxtErr(pre, Math.max(24, MAX - sep.length - reserva));
+      var base = pre + sep;
+      var niveles = [[90, 50, 50], [65, 40, 40]];
+      for (var k = 0; k < niveles.length; k++) {
+        var todo = arr.map(function (it) { return obj(it, niveles[k]); });
+        var cand = base + JSON.stringify(todo);
+        if (cand.length <= MAX) return cand;
+      }
+      var packed = [];
+      for (var i = 0; i < arr.length; i++) {
+        var next = packed.concat([obj(arr[i], niveles[1])]);
+        if ((base + JSON.stringify(next)).length <= MAX) packed = next;
+        else break;
+      }
+      if (!packed.length) {
+        var uno = [obj(arr[0], [48, 28, 28])];
+        if ((base + JSON.stringify(uno)).length <= MAX) packed = uno;
+        else packed = [obj(arr[0], [28, 18, 18])];
+      }
+      return base + JSON.stringify(packed);
+    } catch (e) { return null; }
+  }
+
   function avisarProgreso(pts, total, niv) {
     if (!recienTerminado || S.progresoEnviado) return;
     recienTerminado = false;
@@ -479,7 +530,18 @@
           numero: 1,
           aciertos: pts,
           total: total,
-          detalles: partes.join(' · ')
+          detalles: (function () {
+            var errs = [];
+            (D.items || []).forEach(function (it, n) {
+              var st = S.items[n];
+              if (!st || st.primero) return;
+              var preg = (it.audio ? '[audio] ' : '') + (it.pregunta || it.situacion || it.consigna || it.traduccion_en || '');
+              var resp = st.primerFallo != null ? st.primerFallo : (st.revelado ? '(reveló respuesta)' : (st.conPistas ? '(con pistas)' : '(sin respuesta)'));
+              var corr = it.respuesta || it.modelo || (Array.isArray(it.opciones) && it.correcta != null ? it.opciones[it.correcta] : '');
+              errs.push({ n: it.numero || (n + 1), pregunta: preg, respuesta: resp, correcta: corr });
+            });
+            try { if (typeof formatearErrores === 'function') { var sErr = formatearErrores(errs, partes.join(' · ')); if (sErr != null) return sErr; } } catch (e) {} return partes.join(' · ');
+          })()
         }
       }));
     } catch (e) {}
