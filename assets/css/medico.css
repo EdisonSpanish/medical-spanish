@@ -459,3 +459,35 @@ textarea.campo{resize:vertical}
   .glosario-acciones{flex-direction:row;flex-wrap:wrap}
   .guia-glosario .btn{width:100%;justify-content:center}
 }
+
+/* Encabezado estandar con nivel, 2026-12-31 */
+header.barra{box-sizing:border-box;padding:.65rem max(1.1rem,calc((100% - 1400px)/2 + 1.1rem));gap:.45rem .8rem;align-items:center}
+header.barra .marca{font-size:1.15rem}
+header.barra .nav-unid{box-sizing:border-box}
+header.barra .nav-unid > a,header.barra .nav-grupo > summary{font-size:.88rem;line-height:1.2;padding:.3rem .6rem;min-height:40px;gap:.4rem}
+.nivel-std{display:inline-flex;align-items:center;justify-content:center;flex:none;white-space:nowrap;border-radius:999px;padding:.08rem .45rem;font:700 .73rem/1.3 system-ui,sans-serif;background:var(--laguna-lavado,#e8eeee);color:var(--laguna-osc,#245a68);border:1px solid currentColor}
+header.barra .nav-grupo.actual > summary .nivel-std,header.barra .nav-grupo[open] > summary .nivel-std,header.barra .nav-grupo > summary:hover .nivel-std{background:var(--papel-claro,#fff);color:var(--laguna-osc,#245a68)}
+header.barra .nav-lista a .nivel-std{margin-left:auto}
+header.barra .nav-lista a{min-height:44px}
+header.barra .nav-tests .nav-lista .nu{width:auto;min-width:2rem;height:auto;min-height:1.7rem;padding:.1rem .4rem;border-radius:999px;white-space:nowrap}
+.menu-std-btn{display:none}
+.cabecera-u .linea-nivel-std{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem;margin-bottom:.35rem}
+.cabecera-u .linea-nivel-std .etiqueta{margin:0}
+.cabecera-u .tema-nivel-std{font-size:.9rem;color:var(--suave,#4c5d6b)}
+.cabecera-u h1{margin-top:.45rem}
+@media(min-width:44rem){
+ header.barra .nav-unid{justify-content:flex-start}
+ header.barra .nav-lista{min-width:20rem;max-width:26rem;left:0;right:auto}
+ header.barra .nav-grupo.abre-izquierda > .nav-lista{left:auto;right:0}
+}
+@media(max-width:43.99rem){
+ header.barra{display:flex;flex-wrap:wrap;align-items:center}
+ header.barra .marca{order:0;margin-right:0}
+ header.barra .menu-std-btn{display:inline-flex;order:1;margin-left:auto;align-items:center;justify-content:center;min-height:44px;padding:.4rem .9rem;border:1px solid var(--laguna,#245a68);border-radius:999px;background:var(--papel-claro,#fff);color:var(--pizarra,#2f4254);font:700 .95rem system-ui,sans-serif;cursor:pointer}
+ header.barra .nav-unid{order:3;width:100%;display:none;gap:.3rem}
+ header.barra.menu-abierto .nav-unid{display:flex}
+ header.barra .nav-unid > a,header.barra .nav-unid > details > summary{min-height:44px;width:100%;box-sizing:border-box}
+ header.barra .nav-grupo > summary{display:flex;justify-content:flex-start;flex-wrap:wrap;text-align:left}
+ header.barra .nav-grupo > summary .nivel-std{margin-left:auto}
+ header.barra .barra-cuenta{order:4;justify-content:flex-start}
+}
