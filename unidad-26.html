@@ -11,7 +11,7 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', 'G-SBS528RFHE', { cookie_domain: 'auto' });
+    (function () { var skip = !!navigator.webdriver; try { if (localStorage.getItem('es-no-analytics') === '1') skip = true; } catch (e) {} if (skip) window['ga-disable-G-SBS528RFHE'] = true; })(); gtag('config', 'G-SBS528RFHE', { cookie_domain: 'auto' });
   </script><script defer="" src="assets/js/encabezado-std.js"></script></head>
 <body data-unidad="26">
 <header class="barra"><a class="marca" href="index.html">Español <span>médico</span></a><button aria-controls="menu-principal" aria-expanded="false" class="menu-std-btn" type="button">☰ Menú</button>
